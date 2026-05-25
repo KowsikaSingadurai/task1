@@ -1,0 +1,42 @@
+ <div class="card">
+      <h2>Add New Event</h2>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+
+        
+        <div class="field">
+          <label>Event Name *</label>
+          <input formControlName="eventName" placeholder="e.g. Angular Workshop 2025" />
+          <span class="err" *ngIf="f['eventName'].touched && f['eventName'].invalid">Required</span>
+        </div>
+
+        <div class="field">
+          <label>Description *</label>
+          <textarea formControlName="description" rows="3" placeholder="Brief event description..."></textarea>
+          <span class="err" *ngIf="f['description'].touched && f['description'].invalid">Required</span>
+        </div>
+
+        <div class="field">
+          <label>Event Type *</label>
+          <select formControlName="eventType">
+            <option value="">-- Select Type --</option>
+            <option value="workshop">Workshop</option>
+            <option value="seminar">Seminar</option>
+            <option value="meetup">Meetup</option>
+          </select>
+          <span class="err" *ngIf="f['eventType'].touched && f['eventType'].invalid">Required</span>
+        </div>
+
+       
+        <div class="field">
+          <label>Venue</label>
+          <input formControlName="venue" placeholder="Hall A, City Convention Centre..." />
+        </div>
+
+        <div class="field">
+          <label>Registration Fees (₹)</label>
+          <input type="number" formControlName="registrationFees" placeholder="0 for free" min="0" />
+        </div>
+
+        <button type="submit" [disabled]="form.invalid">Save Event</button>
+      </form>
+    </div>

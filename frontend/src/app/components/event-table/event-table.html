@@ -1,0 +1,35 @@
+<div class="card">
+      <h2>All Events <span class="count">{{ events.length }}</span></h2>
+
+      <div class="empty" *ngIf="events.length === 0">
+        No events yet. Click <strong>+ Add Event</strong> to get started.
+      </div>
+
+      <table *ngIf="events.length > 0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Event Name</th>
+            <th>Event Type</th>
+            <th>Venue</th>
+            <th>Fees</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let event of events; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>
+              <strong>{{ event.eventName }}</strong>
+              <p class="desc">{{ event.description }}</p>
+            </td>
+            <td><span class="badge" [class]="event.eventType">{{ event.eventType }}</span></td>
+            <td>{{ event.venue || '—' }}</td>
+            <td>{{ event.registrationFees ? '₹' + event.registrationFees : 'Free' }}</td>
+            <td>
+              <button class="btn-delete" (click)="onDelete(event._id!)">🗑 Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>

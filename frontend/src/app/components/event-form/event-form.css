@@ -1,0 +1,61 @@
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+h2 {
+  color: #1a237e;
+  margin-bottom: 18px;
+  font-size: 1.2rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 4px;
+}
+
+input, textarea, select {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border 0.2s;
+}
+
+input:focus, textarea:focus, select:focus { border-color: #1a237e; }
+
+.err {
+  color: #e53935;
+  font-size: 0.78rem;
+  margin-top: 3px;
+}
+
+button[type="submit"] {
+  background: #1a237e;
+  color: #fff;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  margin-top: 6px;
+}
+
+button[type="submit"]:disabled {
+  background: #9fa8da;
+  cursor: not-allowed;
+}
+
+button[type="submit"]:not(:disabled):hover { background: #283593; }

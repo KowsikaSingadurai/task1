@@ -1,0 +1,14 @@
+<div class="page">
+      <header>
+        <h1> Event Manager</h1>
+        <button class="btn-add" (click)="toggleForm()">
+          {{ showForm ? '✕ Close' : '+ Add Event' }}
+        </button>
+      </header>
+
+     
+      <ng-container #formSlot></ng-container>
+
+     
+      <ng-container #tableSlot></ng-container>
+    </div>
